@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
@@ -10,14 +11,13 @@ function App() {
   const [selectedState, setSelectedState] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
 
-  // 1. Fetch all countries on initial render
+  // Fetch all countries on initial render
   useEffect(() => {
     const fetchCountries = async () => {
       try {
         const response = await fetch(
           "https://location-selector.labs.crio.do/countries"
         );
-        if (!response.ok) throw new Error("Failed to fetch countries");
         const data = await response.json();
         setCountries(data);
       } catch (error) {
@@ -28,16 +28,16 @@ function App() {
     fetchCountries();
   }, []);
 
-  // 2. Fetch states when a country is selected
+  // Fetch states whenever country changes
   useEffect(() => {
     if (!selectedCountry) return;
 
     const fetchStates = async () => {
       try {
         const response = await fetch(
-          `https://location-selector.labs.crio.do/country=${selectedCountry}/states`
+          `https://location-selector.labs.crio.do/country=${encodeURIComponent(selectedCountry)}/states`
         );
-        if (!response.ok) throw new Error("Failed to fetch states");
+
         const data = await response.json();
         setStates(data);
       } catch (error) {
@@ -48,16 +48,16 @@ function App() {
     fetchStates();
   }, [selectedCountry]);
 
-  // 3. Fetch cities when a state is selected
+  // Fetch cities whenever country or state changes
   useEffect(() => {
     if (!selectedCountry || !selectedState) return;
 
     const fetchCities = async () => {
       try {
         const response = await fetch(
-          `https://location-selector.labs.crio.do/country=${selectedCountry}/state=${selectedState}/cities`
+          `https://location-selector.labs.crio.do/country=${encodeURIComponent(selectedCountry)}/state=${encodeURIComponent(selectedState)}/cities`
         );
-        if (!response.ok) throw new Error("Failed to fetch cities");
+
         const data = await response.json();
         setCities(data);
       } catch (error) {
@@ -68,16 +68,22 @@ function App() {
     fetchCities();
   }, [selectedCountry, selectedState]);
 
+  // Handle country selection
   const handleCountryChange = (e) => {
     setSelectedCountry(e.target.value);
+
+    // Reset dependent dropdowns
     setSelectedState("");
     setSelectedCity("");
     setStates([]);
     setCities([]);
   };
 
+  // Handle state selection
   const handleStateChange = (e) => {
     setSelectedState(e.target.value);
+
+    // Reset city selection
     setSelectedCity("");
     setCities([]);
   };
@@ -87,21 +93,23 @@ function App() {
   };
 
   return (
-    <div className="location-container">
-      <h1>Select Location</h1>
+    <div className="container">
+      <h2>Location Selector</h2>
 
-      <div className="dropdowns">
+      <div className="dropdown-container">
+
         {/* Country Dropdown */}
         <select
           value={selectedCountry}
           onChange={handleCountryChange}
-          className="dropdown"
         >
-          <option value="" disabled>
-            Select Country
-          </option>
+          <option value="">Select Country</option>
+
           {countries.map((country) => (
-            <option key={country} value={country}>
+            <option
+              key={country}
+              value={country}
+            >
               {country}
             </option>
           ))}
@@ -112,13 +120,14 @@ function App() {
           value={selectedState}
           onChange={handleStateChange}
           disabled={!selectedCountry}
-          className="dropdown"
         >
-          <option value="" disabled>
-            Select State
-          </option>
+          <option value="">Select State</option>
+
           {states.map((state) => (
-            <option key={state} value={state}>
+            <option
+              key={state}
+              value={state}
+            >
               {state}
             </option>
           ))}
@@ -129,27 +138,27 @@ function App() {
           value={selectedCity}
           onChange={handleCityChange}
           disabled={!selectedState}
-          className="dropdown"
         >
-          <option value="" disabled>
-            Select City
-          </option>
+          <option value="">Select City</option>
+
           {cities.map((city) => (
-            <option key={city} value={city}>
+            <option
+              key={city}
+              value={city}
+            >
               {city}
             </option>
           ))}
         </select>
+
       </div>
 
-      {/* Selected Location Summary */}
+      {/* Display selected location */}
       {selectedCity && (
-        <h2 className="result">
-          You selected <span className="highlight">{selectedCity}</span>,{" "}
-          <span className="fade">
-            {selectedState}, {selectedCountry}
-          </span>
-        </h2>
+        <h3>
+          You selected {selectedCity}, {selectedState},{" "}
+          {selectedCountry}
+        </h3>
       )}
     </div>
   );

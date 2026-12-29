@@ -1,21 +1,16 @@
-# Select Location (XStates)
+# React + Vite
 
-An interactive React location selection component that dynamically populates **Country**, **State**, and **City** dropdown menus using API data.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Features
-- Cascading dropdowns (`Select State` disabled until a country is chosen; `Select City` disabled until a state is chosen).
-- Automatically resets dependent dropdowns when a parent selection changes.
-- Displays the selected location in the format: `You selected City, State, Country`.
-- Includes explicit `key` and `value` attributes on all `<option>` elements for Cypress compatibility.
+Currently, two official plugins are available:
 
-## API Endpoints Used
-- **Countries:** `https://location-selector.labs.crio.do/countries`
-- **States:** `https://location-selector.labs.crio.do/country={countryName}/states`
-- **Cities:** `https://location-selector.labs.crio.do/country={countryName}/state={stateName}/cities`
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Run Locally
-```bash
-npm install
-npm run dev
-```
-"# XStates" 
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
